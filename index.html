@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#d80a67" />
+  <meta name="description" content="ELIZASHOPPER.USA: compras en tiendas de Estados Unidos, personal shopping, compras grupales y envíos a Perú." />
+  <title>ELIZASHOPPER.USA — Personal Shopping desde USA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700;6..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --rose:#e40970;
+      --rose-2:#ff4f9b;
+      --rose-3:#ff9fc7;
+      --rose-4:#ffe4ef;
+      --blush:#fff6fa;
+      --wine:#4a0a28;
+      --wine-2:#6e123b;
+      --ink:#241019;
+      --muted:#785765;
+      --line:rgba(74,10,40,.13);
+      --paper:#fffdfa;
+      --white:#fff;
+      --shadow:0 20px 60px rgba(104,16,58,.12);
+      --shadow-lg:0 32px 90px rgba(93,0,43,.20);
+      --radius:24px;
+      --serif:"Bodoni Moda", Georgia, serif;
+      --sans:"Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at 0 0, rgba(255,159,199,.18), transparent 30rem),
+        var(--paper);
+      font-family:var(--sans);
+      -webkit-font-smoothing:antialiased;
+    }
+    body.menu-open{overflow:hidden}
+    button,input,select{font:inherit}
+    button,a{ -webkit-tap-highlight-color:transparent }
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%}
+    .container{width:min(1200px,calc(100% - 40px));margin-inline:auto}
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:.65rem;
+      font-size:.76rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--wine-2)
+    }
+    .eyebrow::before{content:"";width:30px;height:1px;background:var(--rose)}
+    .serif{font-family:var(--serif)}
+    .section{padding:100px 0}
+    .section-title{
+      margin:10px 0 0;
+      font-family:var(--serif);
+      font-size:clamp(2.8rem,5vw,5.6rem);
+      line-height:.95;
+      letter-spacing:-.045em;
+      font-weight:600;
+    }
+    .section-intro{max-width:520px;color:var(--muted);line-height:1.75}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:48px}
+
+    /* announcement */
+    .announcement{
+      background:var(--wine);
+      color:#fff;
+      min-height:34px;
+      display:flex;align-items:center;justify-content:center;
+      text-align:center;
+      padding:8px 16px;
+      font-size:.72rem;
+      letter-spacing:.1em;
+      text-transform:uppercase;
+      font-weight:800
+    }
+    .announcement b{color:#ffacd0}
+
+    /* header */
+    .site-header{
+      position:sticky;top:0;z-index:60;
+      background:rgba(255,253,250,.90);
+      backdrop-filter:blur(20px);
+      border-bottom:1px solid var(--line)
+    }
+    .nav{height:78px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:22px}
+    .nav-left,.nav-right{display:flex;align-items:center;gap:26px}
+    .nav-right{justify-content:flex-end}
+    .nav a{font-size:.82rem;font-weight:700}
+    .nav-link{position:relative}
+    .nav-link::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:1px;background:var(--rose);transition:.25s}
+    .nav-link:hover::after{width:100%}
+    .logo{
+      display:flex;align-items:center;gap:12px;
+      font-family:var(--serif);font-size:1.75rem;line-height:1;font-weight:700;letter-spacing:-.04em
+    }
+    .logo-mark{
+      width:34px;height:34px;border-radius:50%;
+      display:grid;place-items:center;color:#fff;
+      background:var(--rose);font-family:var(--sans);font-size:.85rem;
+      box-shadow:0 9px 25px rgba(228,9,112,.24)
+    }
+    .icon-button{
+      width:42px;height:42px;border:1px solid var(--line);background:#fff;border-radius:50%;
+      display:grid;place-items:center;cursor:pointer;color:var(--wine);position:relative
+    }
+    .cart-count{
+      position:absolute;right:-2px;top:-3px;min-width:18px;height:18px;padding:0 5px;
+      border-radius:99px;background:var(--rose);color:#fff;font-size:.62rem;font-weight:800;
+      display:grid;place-items:center
+    }
+    .menu-button{display:none}
+
+    /* hero */
+    .hero{padding:58px 0 78px;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:60px;align-items:center}
+    .hero-copy{padding:44px 0}
+    .hero h1{
+      font-family:var(--serif);
+      font-weight:600;
+      font-size:clamp(4rem,7.2vw,8.4rem);
+      line-height:.83;
+      letter-spacing:-.07em;
+      margin:20px 0 28px;
+      max-width:700px
+    }
+    .hero h1 em{color:var(--rose);font-style:italic;font-weight:500}
+    .hero-copy>p{max-width:600px;color:var(--muted);font-size:1.04rem;line-height:1.8}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:31px}
+    .btn{
+      min-height:52px;padding:0 23px;border-radius:4px;border:1px solid transparent;
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      font-size:.82rem;font-weight:800;letter-spacing:.04em;cursor:pointer;transition:.25s
+    }
+    .btn-primary{background:var(--wine);color:#fff}
+    .btn-primary:hover{background:var(--rose);transform:translateY(-2px)}
+    .btn-light{background:transparent;border-color:var(--wine);color:var(--wine)}
+    .btn-light:hover{background:var(--rose-4);border-color:var(--rose)}
+    .hero-meta{display:flex;gap:34px;margin-top:38px;padding-top:24px;border-top:1px solid var(--line)}
+    .hero-meta strong{display:block;font-family:var(--serif);font-size:1.65rem;font-weight:600}
+    .hero-meta small{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}
+
+    .editorial-collage{
+      min-height:650px;
+      position:relative;
+      isolation:isolate
+    }
+    .collage-bg{
+      position:absolute;inset:4% 7% 5% 12%;
+      background:linear-gradient(145deg,#f7b4cf,#ffdae9);
+      border-radius:2px;
+      z-index:-3
+    }
+    .collage-bg::before{
+      content:"";position:absolute;inset:22px;border:1px solid rgba(255,255,255,.65)
+    }
+    .photo{
+      position:absolute;
+      background:#f6eee7;
+      box-shadow:var(--shadow-lg);
+      overflow:hidden
+    }
+    .photo img{width:100%;height:100%;object-fit:cover}
+    .photo-main{width:55%;height:76%;left:17%;top:10%}
+    .photo-side{width:35%;height:46%;right:0;bottom:2%;border:9px solid var(--paper)}
+    .photo-top{width:31%;height:35%;right:1%;top:0;border:8px solid var(--paper)}
+    .vertical-word{
+      position:absolute;left:-12px;bottom:55px;
+      writing-mode:vertical-rl;transform:rotate(180deg);
+      font-size:.7rem;letter-spacing:.35em;font-weight:800;color:var(--wine-2);text-transform:uppercase
+    }
+    .stamp{
+      position:absolute;left:2%;top:5%;
+      width:106px;height:106px;border-radius:50%;
+      display:grid;place-items:center;text-align:center;
+      border:1px solid var(--wine);background:rgba(255,253,250,.93);
+      font-family:var(--serif);font-size:1rem;line-height:1.1;color:var(--wine);transform:rotate(-12deg);
+      box-shadow:var(--shadow)
+    }
+    .stamp::after{content:"✦";display:block;color:var(--rose);font-family:var(--sans)}
+
+    /* band */
+    .brand-band{
+      background:var(--rose);color:#fff;padding:16px 0;overflow:hidden
+    }
+    .brand-band-inner{
+      display:flex;gap:30px;width:max-content;
+      animation:scrollband 28s linear infinite;
+      font-family:var(--serif);font-size:1.08rem;font-style:italic
+    }
+    .brand-band span{white-space:nowrap}
+    .brand-band i{font-style:normal;color:#ffd0e4}
+    @keyframes scrollband{to{transform:translateX(-50%)}}
+
+    /* catalog */
+    .catalog-toolbar{
+      display:flex;justify-content:space-between;align-items:center;gap:20px;
+      margin-bottom:28px;padding:17px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)
+    }
+    .filters{display:flex;gap:8px;flex-wrap:wrap}
+    .filter{
+      border:1px solid var(--line);background:transparent;color:var(--wine);
+      padding:9px 15px;border-radius:99px;font-size:.75rem;font-weight:800;cursor:pointer
+    }
+    .filter.active,.filter:hover{background:var(--wine);color:#fff;border-color:var(--wine)}
+    .sort{border:0;background:transparent;color:var(--wine);font-size:.76rem;font-weight:800;outline:none}
+    .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 18px}
+    .product-card{position:relative;min-width:0}
+    .product-media{
+      aspect-ratio:.82;
+      background:#f4ebe5;
+      overflow:hidden;
+      position:relative
+    }
+    .product-media img{
+      width:100%;height:100%;object-fit:cover;
+      transition:transform .55s cubic-bezier(.2,.7,.2,1)
+    }
+    .product-card:hover .product-media img{transform:scale(1.045)}
+    .badge{
+      position:absolute;left:12px;top:12px;z-index:2;
+      padding:7px 9px;background:rgba(255,255,255,.95);
+      font-size:.63rem;letter-spacing:.07em;text-transform:uppercase;font-weight:800
+    }
+    .badge.sold{background:var(--wine);color:#fff}
+    .quick{
+      position:absolute;right:12px;bottom:12px;
+      width:42px;height:42px;border:0;border-radius:50%;
+      background:rgba(255,255,255,.96);color:var(--wine);cursor:pointer;
+      opacity:0;transform:translateY(8px);transition:.25s
+    }
+    .product-card:hover .quick{opacity:1;transform:none}
+    .product-info{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:14px;align-items:start}
+    .product-name{font-family:var(--serif);font-size:1.2rem;line-height:1.16;font-weight:600}
+    .product-category{font-size:.67rem;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);margin-top:6px}
+    .price{font-size:.82rem;font-weight:800;white-space:nowrap;color:var(--wine)}
+    .product-card[hidden]{display:none}
+
+    /* editorial benefits */
+    .experience{background:var(--blush);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .experience-grid{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
+    .experience-image{position:relative;min-height:610px}
+    .experience-image .big{
+      position:absolute;inset:0 20% 0 0;overflow:hidden;background:#eadfd6
+    }
+    .experience-image .big img{width:100%;height:100%;object-fit:cover}
+    .experience-image .small{
+      position:absolute;width:46%;height:52%;right:0;bottom:8%;border:10px solid var(--blush);
+      overflow:hidden;background:#f4ebe5;box-shadow:var(--shadow-lg)
+    }
+    .experience-image .small img{width:100%;height:100%;object-fit:cover}
+    .experience-copy h2{
+      font-family:var(--serif);font-size:clamp(3rem,5vw,5.8rem);
+      line-height:.94;letter-spacing:-.05em;font-weight:600;margin:18px 0 22px
+    }
+    .experience-copy h2 em{font-style:italic;color:var(--rose)}
+    .experience-copy>p{color:var(--muted);line-height:1.8}
+    .feature-list{margin:30px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+    .feature-list li{
+      display:grid;grid-template-columns:42px 1fr;gap:14px;
+      padding:18px 0;border-bottom:1px solid var(--line)
+    }
+    .feature-list b{display:block;margin-bottom:4px}
+    .feature-list span{color:var(--muted);font-size:.86rem;line-height:1.55}
+    .number{font-family:var(--serif);font-size:1.35rem;color:var(--rose)}
+
+    /* trust */
+    .trust-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line)}
+    .trust-item{padding:28px 25px;border-right:1px solid var(--line)}
+    .trust-item:last-child{border-right:0}
+    .trust-item strong{display:block;font-family:var(--serif);font-size:1.25rem;font-weight:600;margin:12px 0 7px}
+    .trust-item p{margin:0;color:var(--muted);font-size:.8rem;line-height:1.55}
+    .trust-icon{font-size:1.4rem;color:var(--rose)}
+
+    /* testimonials */
+    .quotes{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:16px}
+    .quote{border:1px solid var(--line);padding:32px;background:#fff;min-height:275px;display:flex;flex-direction:column;justify-content:space-between}
+    .quote.featured{background:var(--wine);color:#fff}
+    .quote blockquote{margin:0;font-family:var(--serif);font-size:1.45rem;line-height:1.36}
+    .quote.featured blockquote{font-size:1.9rem}
+    .quote cite{font-style:normal;font-size:.72rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+    .quote.featured cite{color:#f8b9d4}
+
+    /* CTA */
+    .final-cta{padding:90px 0}
+    .cta-card{
+      background:var(--rose);
+      color:#fff;
+      padding:72px 54px;
+      display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px;
+      position:relative;overflow:hidden
+    }
+    .cta-card::before{
+      content:"PS";position:absolute;right:1%;top:-35%;
+      font-family:var(--serif);font-size:18rem;color:rgba(255,255,255,.08);line-height:1
+    }
+    .cta-card h2{
+      position:relative;margin:0;font-family:var(--serif);
+      font-size:clamp(3.1rem,6vw,6.8rem);line-height:.9;font-weight:600;letter-spacing:-.055em;max-width:860px
+    }
+    .cta-card p{position:relative;margin:20px 0 0;color:#ffe4ef;max-width:650px;line-height:1.7}
+    .cta-card .btn{position:relative;background:#fff;color:var(--wine);border-color:#fff;white-space:nowrap}
+    .cta-card .btn:hover{background:var(--wine);color:#fff;border-color:var(--wine)}
+
+    /* footer */
+    footer{padding:50px 0 38px;border-top:1px solid var(--line)}
+    .footer-grid{display:grid;grid-template-columns:1.3fr .7fr .7fr 1fr;gap:36px}
+    .footer-brand p{max-width:360px;color:var(--muted);font-size:.83rem;line-height:1.7}
+    .footer-title{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;font-weight:800;margin-bottom:14px}
+    .footer-links{display:grid;gap:10px;color:var(--muted);font-size:.82rem}
+    .newsletter{display:flex;border-bottom:1px solid var(--wine);margin-top:12px}
+    .newsletter input{flex:1;border:0;background:transparent;padding:12px 2px;outline:0;min-width:0}
+    .newsletter button{border:0;background:transparent;color:var(--wine);font-weight:900;cursor:pointer}
+    .footer-bottom{display:flex;justify-content:space-between;gap:20px;margin-top:46px;padding-top:23px;border-top:1px solid var(--line);font-size:.7rem;color:var(--muted)}
+
+    /* modal */
+    .modal{
+      position:fixed;inset:0;z-index:100;background:rgba(36,16,25,.55);backdrop-filter:blur(8px);
+      display:none;place-items:center;padding:20px
+    }
+    .modal.open{display:grid}
+    .modal-card{
+      width:min(820px,100%);background:#fff;box-shadow:var(--shadow-lg);
+      display:grid;grid-template-columns:1fr 1fr;position:relative
+    }
+    .modal-card img{width:100%;height:100%;min-height:460px;object-fit:cover;background:#f4ebe5}
+    .modal-content{padding:38px;display:flex;flex-direction:column;justify-content:center}
+    .modal-close{
+      position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;
+      border:1px solid var(--line);background:#fff;cursor:pointer;z-index:2
+    }
+    .modal-content h3{font-family:var(--serif);font-size:2.4rem;line-height:1;margin:10px 0 12px}
+    .modal-content p{color:var(--muted);line-height:1.7}
+    .modal-price{font-size:1rem;font-weight:800;color:var(--wine);margin:10px 0 20px}
+
+    .reveal{opacity:0;transform:translateY(18px);transition:.7s ease}
+    .reveal.in{opacity:1;transform:none}
+
+    @media (max-width:1020px){
+      .nav{grid-template-columns:1fr auto}
+      .nav-left{display:none}
+      .logo{justify-self:start}
+      .hero-grid,.experience-grid{grid-template-columns:1fr}
+      .hero-copy{text-align:center;padding-bottom:10px}
+      .hero-copy>p{margin-inline:auto}
+      .hero-actions,.hero-meta{justify-content:center}
+      .editorial-collage{max-width:720px;width:100%;margin:auto;min-height:620px}
+      .product-grid{grid-template-columns:repeat(3,1fr)}
+      .trust-grid{grid-template-columns:repeat(2,1fr)}
+      .trust-item:nth-child(2){border-right:0}
+      .trust-item:nth-child(-n+2){border-bottom:1px solid var(--line)}
+      .quotes{grid-template-columns:1fr 1fr}
+      .quote.featured{grid-column:1/-1}
+      .footer-grid{grid-template-columns:1fr 1fr}
+      .cta-card{grid-template-columns:1fr;align-items:start}
+    }
+    @media (max-width:760px){
+      .container{width:min(100% - 28px,1200px)}
+      .section{padding:72px 0}
+      .announcement{font-size:.63rem}
+      .nav{height:68px}
+      .nav-right .nav-link{display:none}
+      .menu-button{display:grid}
+      .mobile-menu{
+        position:fixed;top:103px;left:14px;right:14px;z-index:80;
+        background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-lg);
+        padding:12px;display:none
+      }
+      .mobile-menu.open{display:grid}
+      .mobile-menu a{padding:15px 10px;border-bottom:1px solid var(--line);font-weight:800;font-size:.83rem}
+      .mobile-menu a:last-child{border-bottom:0}
+      .hero{padding-top:30px}
+      .hero h1{font-size:clamp(3.8rem,19vw,6rem)}
+      .hero-meta{gap:20px;flex-wrap:wrap}
+      .editorial-collage{min-height:500px}
+      .stamp{width:86px;height:86px;font-size:.86rem}
+      .photo-main{left:12%;width:62%;height:74%}
+      .photo-top{width:35%;height:34%}
+      .photo-side{width:40%;height:42%}
+      .section-head{display:block}
+      .section-intro{margin-top:18px}
+      .catalog-toolbar{align-items:flex-start;flex-direction:column}
+      .product-grid{grid-template-columns:repeat(2,1fr);gap:23px 12px}
+      .product-name{font-size:1rem}
+      .quick{opacity:1;transform:none}
+      .experience-image{min-height:500px}
+      .trust-grid{grid-template-columns:1fr}
+      .trust-item,.trust-item:nth-child(2){border-right:0;border-bottom:1px solid var(--line)}
+      .trust-item:last-child{border-bottom:0}
+      .quotes{grid-template-columns:1fr}
+      .quote.featured{grid-column:auto}
+      .cta-card{padding:48px 26px}
+      .footer-grid{grid-template-columns:1fr}
+      .footer-bottom{flex-direction:column}
+      .modal-card{grid-template-columns:1fr;max-height:90vh;overflow:auto}
+      .modal-card img{min-height:280px;max-height:330px}
+    }
+    @media (max-width:440px){
+      .logo{font-size:1.45rem}
+      .logo-mark{width:30px;height:30px}
+      .nav-right{gap:7px}
+      .hero h1{font-size:3.55rem}
+      .editorial-collage{min-height:420px}
+      .stamp{left:-2%;top:2%}
+      .vertical-word{display:none}
+      .product-grid{grid-template-columns:1fr 1fr}
+      .product-info{grid-template-columns:1fr}
+      .price{grid-row:2}
+      .experience-image{min-height:420px}
+    }
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation:none!important;transition:none!important}
+      .reveal{opacity:1;transform:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">
+    Compras en tiendas de Estados Unidos · <b>&nbsp;Envíos a Perú</b>
+  </div>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Navegación principal">
+      <div class="nav-left">
+        <a class="nav-link" href="#tienda">Tienda</a>
+        <a class="nav-link" href="#experiencia">Cómo comprar</a>
+        <a class="nav-link" href="#reservas">Reservas</a>
+      </div>
+
+      <a class="logo" href="#inicio" aria-label="ELIZASHOPPER.USA, inicio">
+        <span class="logo-mark">E</span>
+        ELIZASHOPPER.USA
+      </a>
+
+      <div class="nav-right">
+        <a class="nav-link" href="mailto:contacto@elizashopper.usa">Contacto</a>
+        <a class="icon-button" href="https://www.instagram.com/elisashopper.usa" target="_blank" rel="noopener" aria-label="Instagram">◎</a>
+        <a class="icon-button" href="https://elisavaillaorduna.wixsite.com/elizashopper/checkout" target="_blank" rel="noopener" aria-label="Abrir Bolsa Shopper">◇</a>
+        <button class="icon-button menu-button" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#tienda">Tienda</a>
+      <a href="#experiencia">Cómo comprar</a>
+      <a href="#reservas">Reservas</a>
+      <a href="mailto:contacto@elizashopper.usa">Contacto</a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="hero-grid container">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">ELIZASHOPPER.USA · Personal Shopper</span>
+          <h1>Tus compras<br><em>en USA.</em></h1>
+          <p>
+            Nosotros las hacemos por ti. Compramos en tiendas de Estados Unidos y enviamos
+            tus pedidos a Perú con la seguridad, organización y atención personalizada que buscas.
+          </p>
+          <div class="hero-actions">
+            <a href="https://elisavaillaorduna.wixsite.com/elizashopper/checkout" target="_blank" rel="noopener" class="btn btn-primary">Abrir mi Bolsa Shopper <span>→</span></a>
+            <a href="https://elisavaillaorduna.wixsite.com/elizashopper/book-online" target="_blank" rel="noopener" class="btn btn-light">Reservar compra personalizada</a>
+          </div>
+          <div class="hero-meta">
+            <div><strong>5 días</strong><small>Ruta shopper semanal</small></div>
+            <div><strong>USA → PE</strong><small>Compras y envíos</small></div>
+            <div><strong>1:1</strong><small>Compra personalizada</small></div>
+          </div>
+        </div>
+
+        <div class="editorial-collage reveal" aria-label="Selección de productos">
+          <div class="collage-bg"></div>
+          <div class="vertical-word">ELIZA · SHOPPER · USA · PERÚ</div>
+          <div class="stamp">USA<br>to<br><span>PERÚ</span></div>
+
+          <figure class="photo photo-main">
+            <img
+              src="https://static.wixstatic.com/media/246fbe_c0bfa87a1ea94024927e0d43411e0db1~mv2.png/v1/fill/w_438%2Ch_562%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/246fbe_c0bfa87a1ea94024927e0d43411e0db1~mv2.png"
+              alt="Zapatillas en tonos claros"
+              loading="eager"
+            />
+          </figure>
+          <figure class="photo photo-top">
+            <img
+              src="https://static.wixstatic.com/media/246fbe_38f15e96623c46fe9b7b8b32460005cc~mv2.png/v1/fill/w_363%2Ch_429%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/246fbe_38f15e96623c46fe9b7b8b32460005cc~mv2.png"
+              alt="Sandalias rojas"
+              loading="eager"
+            />
+          </figure>
+          <figure class="photo photo-side">
+            <img
+              src="https://static.wixstatic.com/media/246fbe_b4663bbdfddd459e9277a4dc298466a6~mv2.jpg/v1/fill/w_438%2Ch_424%2Cal_c%2Cq_80%2Cenc_avif%2Cquality_auto/246fbe_b4663bbdfddd459e9277a4dc298466a6~mv2.jpg"
+              alt="Pantuflas blancas"
+              loading="eager"
+            />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="brand-band" aria-label="Servicios destacados">
+      <div class="brand-band-inner">
+        <span>Compra Grupal en TikTok Live <i>✦</i></span><span>Compra Personalizada <i>✦</i></span>
+        <span>Ruta Shopper Semanal <i>✦</i></span><span>Envíos a Perú <i>✦</i></span>
+        <span>Bolsa Shopper <i>✦</i></span><span>Compra Grupal en TikTok Live <i>✦</i></span>
+        <span>Compra Personalizada <i>✦</i></span><span>Ruta Shopper Semanal <i>✦</i></span>
+        <span>Envíos a Perú <i>✦</i></span><span>Bolsa Shopper <i>✦</i></span>
+      </div>
+    </section>
+
+    <section class="section" id="tienda">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Tienda ELIZASHOPPER.USA</span>
+            <h2 class="section-title">Todos los<br>productos.</h2>
+          </div>
+          <p class="section-intro">
+            Explora la selección disponible de ELIZASHOPPER.USA. Precios en soles,
+            tallas visibles y estado de disponibilidad para comprar con mayor claridad.
+          </p>
+        </div>
+
+        <div class="catalog-toolbar reveal">
+          <div class="filters" role="group" aria-label="Filtrar productos">
+            <button class="filter active" data-filter="all">Todo</button>
+            <button class="filter" data-filter="zapatillas">Zapatillas</button>
+            <button class="filter" data-filter="ropa">Ropa</button>
+            <button class="filter" data-filter="otros">Otros</button>
+          </div>
+          <label>
+            <span style="position:absolute;clip:rect(0 0 0 0);clip-path:inset(50%);">Ordenar productos</span>
+            <select class="sort" id="sortSelect">
+              <option value="featured">Ordenar: recomendados</option>
+              <option value="low">Precio: menor a mayor</option>
+              <option value="high">Precio: mayor a menor</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <article class="product-card reveal" data-category="otros" data-price="18.99">
+            <div class="product-media">
+              <span class="badge">Disponible</span>
+              <img src="https://static.wixstatic.com/media/246fbe_b4663bbdfddd459e9277a4dc298466a6~mv2.jpg/v1/fill/w_438%2Ch_424%2Cal_c%2Cq_80%2Cenc_avif%2Cquality_auto/246fbe_b4663bbdfddd459e9277a4dc298466a6~mv2.jpg" alt="Pantuflas Aeropostale blancas" loading="lazy">
+              <button class="quick" aria-label="Vista rápida de Pantuflas Aeropostale" data-url="https://elisavaillaorduna.wixsite.com/elizashopper/p-gina-de-producto/pantuflas-aeropostale-talla-s" data-name="Pantuflas Aeropostale" data-price="S/ 18.99">＋</button>
+            </div>
+            <div class="product-info">
+              <div><div class="product-name">Pantuflas Aeropostale</div><div class="product-category">Talla S · Otros</div></div>
+              <div class="price">S/ 18.99</div>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-category="zapatillas" data-price="39.99">
+            <div class="product-media">
+              <span class="badge">Disponible</span>
+              <img src="https://static.wixstatic.com/media/246fbe_38f15e96623c46fe9b7b8b32460005cc~mv2.png/v1/fill/w_363%2Ch_429%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/246fbe_38f15e96623c46fe9b7b8b32460005cc~mv2.png" alt="Sandalias rojas" loading="lazy">
+              <button class="quick" aria-label="Vista rápida de Sandalias rojas" data-url="https://elisavaillaorduna.wixsite.com/elizashopper/p-gina-de-producto/sandalias-rojas-talla-6" data-name="Sandalias rojas" data-price="S/ 39.99">＋</button>
+            </div>
+            <div class="product-info">
+              <div><div class="product-name">Sandalias rojas</div><div class="product-category">Talla 6 · Calzado</div></div>
+              <div class="price">S/ 39.99</div>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-category="zapatillas" data-price="35.99">
+            <div class="product-media">
+              <span class="badge">Disponible</span>
+              <img src="https://static.wixstatic.com/media/246fbe_c0bfa87a1ea94024927e0d43411e0db1~mv2.png/v1/fill/w_438%2Ch_562%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/246fbe_c0bfa87a1ea94024927e0d43411e0db1~mv2.png" alt="Zapatillas Tommy Hilfiger" loading="lazy">
+              <button class="quick" aria-label="Vista rápida de Zapatillas Tommy Hilfiger" data-url="https://elisavaillaorduna.wixsite.com/elizashopper/p-gina-de-producto/zapatillas-tommy-hilfiger-talla-85" data-name="Zapatillas Tommy Hilfiger" data-price="S/ 35.99">＋</button>
+            </div>
+            <div class="product-info">
+              <div><div class="product-name">Zapatillas Tommy Hilfiger</div><div class="product-category">Talla 8.5 · Calzado</div></div>
+              <div class="price">S/ 35.99</div>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-category="zapatillas" data-price="44.99">
+            <div class="product-media">
+              <span class="badge">Disponible</span>
+              <img src="https://static.wixstatic.com/media/246fbe_eea386a2b5734e27bf67cd05d8fbc13d~mv2.jpg/v1/fill/w_438%2Ch_565%2Cal_c%2Cq_80%2Cenc_avif%2Cquality_auto/246fbe_eea386a2b5734e27bf67cd05d8fbc13d~mv2.jpg" alt="Zapatillas blanco y negro" loading="lazy">
+              <button class="quick" aria-label="Vista rápida de Zapatillas blanco y negro" data-url="https://elisavaillaorduna.wixsite.com/elizashopper/p-gina-de-producto/zapatillas-blanco-y-negro-talla-7" data-name="Zapatillas blanco y negro" data-price="S/ 44.99">＋</button>
+            </div>
+            <div class="product-info">
+              <div><div class="product-name">Zapatillas blanco y negro</div><div class="product-category">Talla 7 · Calzado</div></div>
+              <div class="price">S/ 44.99</div>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-category="zapatillas" data-price="39.99">
+            <div class="product-media">
+              <span class="badge">Disponible</span>
+              <img src="https://static.wixstatic.com/media/246fbe_7fb0a40e3c08477c934f7d3386d6806a~mv2.png/v1/fill/w_438%2Ch_476%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/246fbe_7fb0a40e3c08477c934f7d3386d6806a~mv2.png" alt="Sandalias negras Tommy Hilfiger" loading="lazy">
+              <button class="quick" aria-label="Vista rápida de Sandalias Tommy Hilfiger" data-url="https://elisavaillaorduna.wixsite.com/elizashopper/p-gina-de-producto/sandalias-tommy-hilfiger-talla-5" data-name="Sandalias Tommy Hilfiger" data-price="S/ 39.99">＋</button>
+            </div>
+            <div class="product-info">
+              <div><div class="product-name">Sandalias Tommy Hilfiger</div><div class="product-category">Talla 5 · Calzado</div></div>
+              <div class="price">S/ 39.99</div>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-category="ropa" data-price="9999">
+            <div class="product-media" style="background:linear-gradient(145deg,#4a0a28,#e40970);display:grid;place-items:center;">
+              <span class="badge sold">Agotado</span>
+              <div style="text-align:center;color:white;padding:28px;">
+                <div class="serif" style="font-size:3.6rem;line-height:.88;font-style:italic;">GUESS</div>
+                <div style="font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;margin-top:18px;">Talla M</div>
+              </div>
+              <button class="quick" aria-label="Vista rápida de Camiseta Guess" data-url="https://elisavaillaorduna.wixsite.com/elizashopper/p-gina-de-producto/camiseta-guess-talla-m" data-name="Camiseta Guess" data-price="Agotado">＋</button>
+            </div>
+            <div class="product-info">
+              <div><div class="product-name">Camiseta Guess</div><div class="product-category">Talla M · Ropa</div></div>
+              <div class="price">Agotado</div>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-category="ropa" data-price="29.99">
+            <div class="product-media">
+              <span class="badge sold">Agotado</span>
+              <img src="https://static.wixstatic.com/media/246fbe_78697098323846ceba1de125cfef7fe9~mv2.jpg/v1/fill/w_438%2Ch_525%2Cal_c%2Cq_80%2Cenc_avif%2Cquality_auto/246fbe_78697098323846ceba1de125cfef7fe9~mv2.jpg" alt="Conjunto Reebok talla 10" loading="lazy">
+              <button class="quick" aria-label="Vista rápida de Conjunto Reebok" data-url="https://elisavaillaorduna.wixsite.com/elizashopper/p-gina-de-producto/conjunto-reebok-talla-10" data-name="Conjunto Reebok" data-price="S/ 29.99 · Agotado">＋</button>
+            </div>
+            <div class="product-info">
+              <div><div class="product-name">Conjunto Reebok</div><div class="product-category">Talla 10 · Ropa</div></div>
+              <div class="price">S/ 29.99</div>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-category="zapatillas" data-price="9999">
+            <div class="product-media" style="background:#f1e6df;display:grid;place-items:center;">
+              <span class="badge sold">Agotado</span>
+              <div style="text-align:center;color:#4a0a28;padding:28px;">
+                <div class="serif" style="font-size:3.4rem;line-height:.9;">NAUTICA</div>
+                <div style="font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;margin-top:18px;">Zapatillas · Talla 9</div>
+              </div>
+              <button class="quick" aria-label="Vista rápida de Zapatillas Nautica" data-url="https://elisavaillaorduna.wixsite.com/elizashopper/p-gina-de-producto/zapatillas-nautica-talla-9" data-name="Zapatillas Nautica" data-price="Agotado">＋</button>
+            </div>
+            <div class="product-info">
+              <div><div class="product-name">Zapatillas Nautica</div><div class="product-category">Talla 9 · Calzado</div></div>
+              <div class="price">Agotado</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section experience" id="experiencia">
+      <div class="experience-grid container">
+        <div class="experience-image reveal">
+          <div class="big">
+            <img src="https://static.wixstatic.com/media/246fbe_38f15e96623c46fe9b7b8b32460005cc~mv2.png/v1/fill/w_363%2Ch_429%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/246fbe_38f15e96623c46fe9b7b8b32460005cc~mv2.png" alt="Calzado seleccionado por personal shopper" loading="lazy">
+          </div>
+          <div class="small">
+            <img src="https://static.wixstatic.com/media/246fbe_b4663bbdfddd459e9277a4dc298466a6~mv2.jpg/v1/fill/w_438%2Ch_424%2Cal_c%2Cq_80%2Cenc_avif%2Cquality_auto/246fbe_b4663bbdfddd459e9277a4dc298466a6~mv2.jpg" alt="Producto seleccionado" loading="lazy">
+          </div>
+        </div>
+
+        <div class="experience-copy reveal">
+          <span class="eyebrow">Ruta Shopper y envíos</span>
+          <h2>Compra en USA, <em>recibe en Perú.</em></h2>
+          <p>
+            La Bolsa Shopper te permite acumular compras durante una semana mientras
+            ELIZASHOPPER.USA visita diferentes tiendas de Estados Unidos cinco días por semana.
+          </p>
+          <ol class="feature-list">
+            <li><div class="number">01</div><div><b>Abre tu Bolsa Shopper</b><span>El proceso publicado actualmente inicia con un pago de US$100 para comenzar a acumular compras.</span></div></li>
+            <li><div class="number">02</div><div><b>Compra durante 1 semana</b><span>Acumula tus compras mientras seguimos la Ruta Shopper semanal por distintas tiendas de Estados Unidos.</span></div></li>
+            <li><div class="number">03</div><div><b>Comisión por compras</b><span>US$200–399.99: 17%. Desde US$400: 20%. Si no se alcanzan US$200, se aplica 20%.</span></div></li>
+            <li><div class="number">04</div><div><b>Envío a Perú</b><span>Tu compra se gestiona desde Estados Unidos hasta el almacén de ELIZASHOPPER.USA en Lima, Perú.</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="trust-grid reveal">
+          <article class="trust-item"><div class="trust-icon">◇</div><strong>Compra grupal</strong><p>Compras en vivo desde tiendas de Estados Unidos mediante TikTok Live.</p></article>
+          <article class="trust-item"><div class="trust-icon">↗</div><strong>Compra personalizada</strong><p>Reserva una cita cuando buscas un producto, marca o compra específica.</p></article>
+          <article class="trust-item"><div class="trust-icon">□</div><strong>Ruta semanal</strong><p>Visitas a distintas tiendas de USA cinco días a la semana.</p></article>
+          <article class="trust-item"><div class="trust-icon">✦</div><strong>Almacén en Lima</strong><p>Operación con punto de recepción informado en Lima, Perú.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reservas">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Servicios y reservas</span>
+            <h2 class="section-title">Elige cómo<br>quieres comprar.</h2>
+          </div>
+          <p class="section-intro">Servicios publicados por ELIZASHOPPER.USA para compras personalizadas, compras grupales y consultas rápidas.</p>
+        </div>
+
+        <div class="quotes">
+          <article class="quote featured reveal">
+            <blockquote>Personal Shopping<br><span style="color:#ffacd0">S/ 50</span></blockquote>
+            <cite>Compra personalizada en tiendas de USA</cite>
+            <a class="btn" style="margin-top:24px;background:#fff;color:#4a0a28;width:max-content" href="https://elisavaillaorduna.wixsite.com/elizashopper/book-online" target="_blank" rel="noopener">Reservar ahora →</a>
+          </article>
+          <article class="quote reveal">
+            <blockquote>Compra en Grupo<br><span style="color:#e40970">S/ 30</span></blockquote>
+            <cite>Asesoría en vivo durante compras en grupo</cite>
+            <a class="btn btn-light" style="margin-top:24px;width:max-content" href="https://elisavaillaorduna.wixsite.com/elizashopper/book-online" target="_blank" rel="noopener">Reservar →</a>
+          </article>
+          <article class="quote reveal">
+            <blockquote>Asesoría Express<br><span style="color:#e40970">S/ 25</span></blockquote>
+            <cite>Consulta para resolver tus dudas</cite>
+            <a class="btn btn-light" style="margin-top:24px;width:max-content" href="https://elisavaillaorduna.wixsite.com/elizashopper/book-online" target="_blank" rel="noopener">Reservar →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta" id="contacto">
+      <div class="container">
+        <div class="cta-card reveal">
+          <div>
+            <h2>Tu compra, nuestra pasión.</h2>
+            <p>Abre tu Bolsa Shopper para comenzar a acumular compras o reserva una atención personalizada para encontrar exactamente lo que necesitas.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;position:relative">
+            <a class="btn" href="https://elisavaillaorduna.wixsite.com/elizashopper/checkout" target="_blank" rel="noopener">Abrir mi bolsa →</a>
+            <a class="btn" style="background:#4a0a28;color:#fff;border-color:#4a0a28" href="https://elisavaillaorduna.wixsite.com/elizashopper/book-online" target="_blank" rel="noopener">Reservar compra</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="#inicio"><span class="logo-mark">E</span>ELIZASHOPPER.USA</a>
+          <p>Tus compras en USA, nosotros las hacemos por ti. Compras seleccionadas, personal shopping y envíos a Perú.</p>
+        </div>
+        <div>
+          <div class="footer-title">Explorar</div>
+          <div class="footer-links"><a href="#tienda">Tienda</a><a href="#experiencia">Ruta Shopper</a><a href="#reservas">Reservas</a></div>
+        </div>
+        <div>
+          <div class="footer-title">Redes</div>
+          <div class="footer-links"><a href="https://www.instagram.com/elisashopper.usa" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@elisashopper.usa" target="_blank" rel="noopener">TikTok</a><a href="https://elisavaillaorduna.wixsite.com/elizashopper/blog" target="_blank" rel="noopener">Blog</a></div>
+        </div>
+        <div>
+          <div class="footer-title">Contacto</div>
+          <div class="footer-links"><a href="mailto:contacto@elizashopper.usa">contacto@elizashopper.usa</a><span>Almacén en Lima, Perú</span></div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> ELIZASHOPPER.USA. Todos los derechos reservados.</span>
+        <span>USA → Lima, Perú</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalName">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" aria-label="Cerrar">×</button>
+      <img id="modalImage" alt="">
+      <div class="modal-content">
+        <span class="eyebrow">Vista rápida</span>
+        <h3 id="modalName">Producto</h3>
+        <div class="modal-price" id="modalPrice"></div>
+        <p>Consulta el producto en la tienda oficial para confirmar disponibilidad, cantidad y completar la compra.</p>
+        <a class="btn btn-primary" id="productLink" href="#" target="_blank" rel="noopener">Ver producto en tienda →</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    menuBtn?.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      document.body.classList.toggle('menu-open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.textContent = open ? '×' : '☰';
+    });
+
+    mobileMenu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      document.body.classList.remove('menu-open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+    }));
+
+    const cards = [...document.querySelectorAll('.product-card')];
+    const filterButtons = document.querySelectorAll('.filter');
+    const grid = document.getElementById('productGrid');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach(card => card.hidden = !(filter === 'all' || card.dataset.category === filter));
+      });
+    });
+
+    document.getElementById('sortSelect').addEventListener('change', e => {
+      const value = e.target.value;
+      const visible = cards.filter(card => !card.hidden);
+      const hidden = cards.filter(card => card.hidden);
+      if (value === 'low') visible.sort((a,b) => +a.dataset.price - +b.dataset.price);
+      if (value === 'high') visible.sort((a,b) => +b.dataset.price - +a.dataset.price);
+      if (value === 'featured') visible.sort((a,b) => cards.indexOf(a) - cards.indexOf(b));
+      [...visible,...hidden].forEach(card => grid.appendChild(card));
+    });
+
+    const modal = document.getElementById('productModal');
+    const modalImage = document.getElementById('modalImage');
+    const modalName = document.getElementById('modalName');
+    const modalPrice = document.getElementById('modalPrice');
+    const modalClose = document.getElementById('modalClose');
+    const productLink = document.getElementById('productLink');
+
+    document.querySelectorAll('.quick').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.product-card');
+        const img = card.querySelector('img');
+        if (img) {
+          modalImage.src = img.src;
+          modalImage.alt = img.alt;
+          modalImage.style.display = '';
+        } else {
+          modalImage.removeAttribute('src');
+          modalImage.alt = '';
+          modalImage.style.display = 'none';
+        }
+        modalName.textContent = btn.dataset.name;
+        modalPrice.textContent = btn.dataset.price;
+        productLink.href = btn.dataset.url || 'https://elisavaillaorduna.wixsite.com/elizashopper/category/all-products';
+        modal.classList.add('open');
+        document.body.classList.add('menu-open');
+        modalClose.focus();
+      });
+    });
+
+    const closeModal = () => {
+      modal.classList.remove('open');
+      document.body.classList.remove('menu-open');
+    };
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+
+
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduced && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {threshold:.08});
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    } else {
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
